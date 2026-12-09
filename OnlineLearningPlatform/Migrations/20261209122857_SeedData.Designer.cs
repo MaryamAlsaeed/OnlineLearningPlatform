@@ -12,7 +12,7 @@ using OnlineLearningPlatform.OnlinePlatformDbContext;
 namespace OnlineLearningPlatform.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261209120727_SeedData")]
+    [Migration("20261209122857_SeedData")]
     partial class SeedData
     {
         /// <inheritdoc />
@@ -50,6 +50,28 @@ namespace OnlineLearningPlatform.Migrations
                     b.HasIndex("ParentCategoryId");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "All software tracks",
+                            Name = "Programming"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Server-side development",
+                            Name = "Backend",
+                            ParentCategoryId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = ".NET Web APIs & EF Core",
+                            Name = "ASP.NET Core",
+                            ParentCategoryId = 2
+                        });
                 });
 
             modelBuilder.Entity("OnlineLearningPlatform.Models.Courses", b =>
@@ -80,7 +102,7 @@ namespace OnlineLearningPlatform.Migrations
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
-                    b.Property<DateTime>("PublishedAt")
+                    b.Property<DateTime?>("PublishedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Title")
@@ -95,6 +117,40 @@ namespace OnlineLearningPlatform.Migrations
                     b.HasIndex("InstructorId");
 
                     b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoryId = 1,
+                            InstructorId = 1,
+                            IsPublished = true,
+                            Level = 0,
+                            Price = 500m,
+                            PublishedAt = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "C# Fundamentals"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategoryId = 3,
+                            InstructorId = 2,
+                            IsPublished = true,
+                            Level = 1,
+                            Price = 900m,
+                            PublishedAt = new DateTime(2025, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "EF Core In Depth"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoryId = 2,
+                            InstructorId = 1,
+                            IsPublished = false,
+                            Level = 2,
+                            Price = 1500m,
+                            Title = "Microservices Architecture"
+                        });
                 });
 
             modelBuilder.Entity("OnlineLearningPlatform.Models.Enrollment", b =>
@@ -150,6 +206,24 @@ namespace OnlineLearningPlatform.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Instructors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Bio = "Software Architect",
+                            Email = "tarek@edu.com",
+                            FullName = "Dr. Tarek El-Sayed",
+                            JoinedAt = new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Bio = "Backend Specialist",
+                            Email = "mona@edu.com",
+                            FullName = "Eng. Mona Adel",
+                            JoinedAt = new DateTime(2025, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("OnlineLearningPlatform.Models.Students", b =>

@@ -27,10 +27,6 @@ namespace OnlineLearningPlatform.Configurations
             builder.Property(c => c.Level)
                 .IsRequired();
 
-            builder.Property(c => c.PublishedAt)
-                .IsRequired();
-
-
             builder.HasOne(c => c.Instructor)
                    .WithMany(i => i.Courses)
                    .HasForeignKey(c => c.InstructorId)
