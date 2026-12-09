@@ -19,7 +19,7 @@ namespace OnlineLearningPlatform.Models
         public Instructor Instructor { get; set; } = null!;
 
         public int CategoryId { get; set; }
-        public Category Category { get; set; } = null!;
+        public Categories Category { get; set; } = null!;
 
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
     }
