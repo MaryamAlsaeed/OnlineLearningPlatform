@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace OnlineLearningPlatform.Models
+namespace OnlineLearningPlatform.Enums
 {
     internal enum CourseLevel
     {
