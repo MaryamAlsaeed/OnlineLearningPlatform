@@ -12,6 +12,6 @@ namespace OnlineLearningPlatform.Models
         public string? Bio { get; set; }  
         public DateTime JoinedAt { get; set; }
 
-        public ICollection<Course> Courses { get; set; } = new List<Course>();
+        public ICollection<Courses> Courses { get; set; } = new List<Courses>();
     }
 }

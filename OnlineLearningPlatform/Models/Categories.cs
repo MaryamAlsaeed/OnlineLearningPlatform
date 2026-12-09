@@ -11,9 +11,9 @@ namespace OnlineLearningPlatform.Models
         public string? Description { get; set; }      
 
         public int? ParentCategoryId { get; set; }     
-        public Category? ParentCategory { get; set; }
-        public ICollection<Category> SubCategories { get; set; } = new List<Category>();
+        public Categories? ParentCategory { get; set; }
+        public ICollection<Categories> SubCategories { get; set; } = new List<Categories>();
 
-        public ICollection<Course> Courses { get; set; } = new List<Course>();
+        public ICollection<Courses> Courses { get; set; } = new List<Courses>();
     }
 }
